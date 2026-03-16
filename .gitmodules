@@ -1,0 +1,6 @@
+[submodule "openleadr-push-mode-python"]
+	path = openleadr-push-mode-python
+	url = git@github.com:davidraker/openleadr-push-mode-python.git
+[submodule "openleadr-python"]
+	path = openleadr-python
+	url = git@github.com:davidraker/openleadr-python.git
