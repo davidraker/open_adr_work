@@ -223,8 +223,16 @@ class ReportHandler:
             latest = dict(ven.latest_status or {}) if rspec is spec.STATUS_REPORT else None
             static = dict(ven.static_info or {}) if rspec is spec.STATIC_REPORT else None
 
+            # An interval normally carries one oadrReportPayload, but the schema allows several
+            payload_rows = []
             for ri in intervals:
-                payload = ri.get("report_payload") or {}
+                payloads = ri.get("report_payload")
+                if isinstance(payloads, dict):
+                    payloads = [payloads]
+                elif not isinstance(payloads, list):
+                    continue
+                payload_rows.extend((ri, p) for p in payloads if isinstance(p, dict))
+            for ri, payload in payload_rows:
                 r_id = payload.get("r_id")
                 if r_id is None:
                     continue
