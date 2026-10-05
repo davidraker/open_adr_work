@@ -25,6 +25,8 @@ Full installation and usage instructions: [docs/user_guide.md](docs/user_guide.m
 
 ## Layout
 
+All components live in this folder (`ahri1380/` in the workspace repository):
+
 ```
 openleadr-python/        git submodule: OpenLEADR fork, branch ahri-1380 (VTN extensions, see docs/roadmap.rst)
 ahri_vtn/                the VTN test tool package
@@ -36,13 +38,13 @@ ahri_vtn/                the VTN test tool package
   web/                   JSON API (/api) and HTML UI (/ui)
 sim_ven/ahri_sim_ven.py  simulated VEN (OpenLEADR client) with a simple HVAC power model
 tests/                   pytest end-to-end tests (VTN <-> simulated VEN)
-VTN/ahri_message_examples/  XML captured from a vendor VEN, used as fixtures
-202x_draft_pdf_export.pdf   the draft standard
+docs/                    user guide, draft-standard issue list, the draft standard PDF
 ```
 
 ## Setup
 
 ```bash
+cd ahri1380
 python -m venv .venv && source .venv/bin/activate
 pip install -e ./openleadr-python        # the fork (branch ahri-1380)
 pip install -e .[dev]
@@ -65,7 +67,7 @@ XML signatures (Table 4); TLS can be enabled through the `[tls]` section if requ
 
 Useful simulator options: `--unloading-type 1` (two-capacity unit that NAKs Critical Curtailment
 with 460), `--report-name-style telemetry` (registers the status report as `TELEMETRY_STATUS` with a
-`...-x-AHRI_STATUS` specifier, as some vendors do), `--text-mode description`, `--control-port 9090`
+`...-x-AHRI_STATUS` specifier, an alternative a VEN might choose), `--text-mode description`, `--control-port 9090`
 (then `curl -X POST localhost:9090/override` simulates the customer override).
 
 ## Lab workflow

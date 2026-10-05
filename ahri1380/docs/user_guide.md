@@ -27,7 +27,8 @@ Contents
 - Network connectivity between the VTN host and the VEN. The VEN polls the VTN over HTTP
   (pull mode), so the VTN host must be reachable from the equipment or from the vendor cloud.
   No inbound connection to the VEN is needed.
-- The repository with its `openleadr-python` submodule (the OpenLEADR fork, branch `ahri-1380`).
+- The `ahri1380/` folder of the repository with its `openleadr-python` submodule (the OpenLEADR fork,
+  branch `ahri-1380`). All commands below are run from `ahri1380/`.
 - A browser for the web interface. No internet access is required at run time; all assets are
   served locally.
 
@@ -36,7 +37,8 @@ Contents
 ```bash
 git clone <repository-url> open_adr_work
 cd open_adr_work
-git submodule update --init openleadr-python
+git submodule update --init ahri1380/openleadr-python
+cd ahri1380
 git -C openleadr-python checkout ahri-1380
 
 python3 -m venv .venv
@@ -258,7 +260,7 @@ Options: `--rated-power 4800`, `--device-type 0|1`, `--unloading-type 0|1` (1 si
 two-capacity unit that NAKs Critical Curtailment with 460), `--mode cooling|heating`,
 `--status-interval 60`, `--text-mode payload|description` (how the ASCII items are sent),
 `--report-name-style x-|telemetry` (register the status report as `x-AHRI_STATUS` or as
-`TELEMETRY_STATUS` with an `x-AHRI_STATUS` specifier, as some vendors do), `--idle` (no
+`TELEMETRY_STATUS` with an `x-AHRI_STATUS` specifier, an alternative a VEN might choose), `--idle` (no
 thermostat demand), `--control-port 9090`.
 
 With a control port enabled:

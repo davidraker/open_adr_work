@@ -2,7 +2,6 @@
 End-to-end tests: AHRI VTN <-> simulated VEN over real HTTP, fast timings.
 """
 import asyncio
-import glob
 import os
 from datetime import timedelta
 
@@ -16,8 +15,6 @@ from openleadr.messaging import parse_message, validate_xml_schema
 
 from .conftest import start_sim, ven_pk_of, wait_until
 
-HERE = os.path.dirname(__file__)
-EXAMPLES = os.path.join(HERE, "..", "VTN", "ahri_message_examples")
 
 
 @pytest.mark.asyncio
@@ -262,22 +259,28 @@ async def test_scenario_abort_and_prompt(vtn, sim):
     assert vtn.queries.get_run(run_pk)["status"] == "aborted"
 
 
-def test_vendor_message_examples_parse():
-    files = sorted(glob.glob(os.path.join(EXAMPLES, "*.xml")))
-    assert files
-    for path in files:
-        with open(path, "rb") as fh:
-            raw = fh.read()
-        validate_xml_schema(raw)
-        message_type, payload = parse_message(raw)
-        assert message_type.startswith("oadr")
-        if message_type == "oadrRegisterReport":
-            names = [r["report_name"] for r in payload["reports"]]
-            assert "METADATA_TELEMETRY_STATUS" in names
-            # A status report registered under the standard name with a plain specifier id is not an AHRI report...
-            assert spec.identify_report("METADATA_TELEMETRY_STATUS", "789ed6cd4e_telemetry_status") is None
-            # ...but the vendor pattern 'Device001-x-AHRI_STATUS' is recognised
-            assert spec.identify_report("METADATA_TELEMETRY_STATUS", "Device001-x-AHRI_STATUS") is spec.STATUS_REPORT
+def test_status_report_registered_under_standard_name_is_recognised():
+    """Some VENs register the AHRI status report as TELEMETRY_STATUS with an x-AHRI_STATUS specifier id."""
+    from openleadr import objects
+    from openleadr.messaging import create_message
+    report = objects.Report(report_specifier_id="Device001-x-AHRI_STATUS", report_name="TELEMETRY_STATUS",
+                            duration=timedelta(hours=1), report_descriptions=[
+                                objects.ReportDescription(r_id=r_id, market_context=None, reading_type="Direct Read",
+                                                          report_subject=None, report_data_source=objects.Target(resource_id="Device001"),
+                                                          report_type="reading",
+                                                          sampling_rate=objects.SamplingRate(timedelta(minutes=1), timedelta(minutes=1)))
+                                for r_id in ("Inst Power", "Operational State", "Override State")])
+    raw = create_message("oadrRegisterReport", request_id="r1", ven_id="ven1", reports=[report])
+    validate_xml_schema(raw)
+    message_type, payload = parse_message(raw)
+    assert message_type == "oadrRegisterReport"
+    registered = payload["reports"][0]
+    assert registered["report_name"] == "METADATA_TELEMETRY_STATUS"
+    assert spec.identify_report(registered["report_name"], registered["report_specifier_id"]) is spec.STATUS_REPORT
+    # A plain TELEMETRY_STATUS report with an unrelated specifier id is not an AHRI report
+    assert spec.identify_report("METADATA_TELEMETRY_STATUS", "789ed6cd4e_telemetry_status") is None
+    assert spec.validate_registered_report(spec.STATUS_REPORT, registered) and \
+        all(d.severity != "fail" for d in spec.validate_registered_report(spec.STATUS_REPORT, registered))
 
 
 def test_spec_validation_helpers():
