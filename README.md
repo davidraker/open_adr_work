@@ -21,6 +21,8 @@ and Small Commercial Applications*. It is built on a fork of [OpenLEADR](https:/
   operator prompts (e.g. "trigger the customer override now") and exportable run reports.
 - A simulated AHRI VEN (`sim_ven/`) for self-tests and demonstrations.
 
+Full installation and usage instructions: [docs/user_guide.md](docs/user_guide.md).
+
 ## Layout
 
 ```
