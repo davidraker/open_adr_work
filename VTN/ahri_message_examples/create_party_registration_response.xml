@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<oadrPayload xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://openadr.org/oadr-2.0b/2012/07">
+  <oadrSignedObject>
+    <oadrCreatedPartyRegistration d3p1:schemaVersion="2.0b" xmlns:d3p1="http://docs.oasis-open.org/ns/energyinterop/201110">
+      <d3p1:eiResponse>
+        <d3p1:responseCode>200</d3p1:responseCode>
+        <d3p1:responseDescription>OK</d3p1:responseDescription>
+        <requestID xmlns="http://docs.oasis-open.org/ns/energyinterop/201110/payloads">c800cf2fe9</requestID>
+      </d3p1:eiResponse>
+      <d3p1:registrationID>91cad24b47c99f4cf1ab</d3p1:registrationID>
+      <d3p1:venID>trane</d3p1:venID>
+      <d3p1:vtnID>TH_VTN</d3p1:vtnID>
+      <oadrProfiles>
+        <oadrProfile>
+          <oadrProfileName>2.0a</oadrProfileName>
+          <oadrTransports>
+            <oadrTransport>
+              <oadrTransportName>simpleHttp</oadrTransportName>
+            </oadrTransport>
+            <oadrTransport>
+              <oadrTransportName>xmpp</oadrTransportName>
+            </oadrTransport>
+          </oadrTransports>
+        </oadrProfile>
+        <oadrProfile>
+          <oadrProfileName>2.0b</oadrProfileName>
+          <oadrTransports>
+            <oadrTransport>
+              <oadrTransportName>simpleHttp</oadrTransportName>
+            </oadrTransport>
+            <oadrTransport>
+              <oadrTransportName>xmpp</oadrTransportName>
+            </oadrTransport>
+          </oadrTransports>
+        </oadrProfile>
+      </oadrProfiles>
+      <oadrRequestedOadrPollFreq>
+        <duration xmlns="urn:ietf:params:xml:ns:icalendar-2.0">PT30S</duration>
+      </oadrRequestedOadrPollFreq>
+    </oadrCreatedPartyRegistration>
+  </oadrSignedObject>
+</oadrPayload>
